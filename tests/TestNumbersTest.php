@@ -50,6 +50,17 @@ final class TestNumbersTest extends TestCase
         $this->assertSame([], $invalid);
     }
 
+    /**
+     * MedCom publishes 36 test CPR numbers and all of them fit inside the pool
+     * size. 0.3.0 shipped one: the pool filter read each CPR number as a Swedish
+     * YYYYMMDD date, so a DDMMYY value such as 0104909989 looked like month 90.
+     */
+    #[Test]
+    public function itPoolsEveryPublishedDanishNumber(): void
+    {
+        $this->assertCount(36, TestNumbers::pool(Scheme::DkCprNumber));
+    }
+
     #[Test]
     public function itDrawsTheSameNumberForTheSameKey(): void
     {
