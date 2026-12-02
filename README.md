@@ -715,14 +715,16 @@ TypeScript package, so one fixture can be recognised by name across systems. Key
 are yours — a fixture ref, a scenario name. Nothing derives one for you, because
 a derived key would change whenever its input did.
 
-Three pools exist: `SePersonalNumber`, `SeCoordinationNumber` and `DkCprNumber`.
+Four pools exist: `SePersonalNumber`, `SeCoordinationNumber`, `DkCprNumber`
+and `FiPersonalIdentityCode`.
 Any other scheme throws `OutOfRangeException` rather than returning nothing — a
 country with no published test range must not look like one that simply has no
 numbers today.
 
 **What a pool guarantees differs by country, and the difference matters.**
 Sweden's range is reserved and cannot be issued to anyone. Denmark's is assigned
-*last* — deferred, not withheld. Read the README beside each range in
+*last* — deferred, not withheld. Finland's are DVV's 22 published test codes, all
+from the 900–999 individual-number block DVV states it does not issue. Read the README beside each range in
 `spec/sources` before treating them as equivalent.
 
 Numbers are sampled evenly across each published corpus rather than taken from

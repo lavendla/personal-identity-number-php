@@ -61,6 +61,32 @@ final class TestNumbersTest extends TestCase
         $this->assertCount(36, TestNumbers::pool(Scheme::DkCprNumber));
     }
 
+    /**
+     * DVV publishes 22 distinct test codes for its e-identification test
+     * environment, all of which fit inside the pool size.
+     */
+    #[Test]
+    public function itPoolsEveryPublishedFinnishCode(): void
+    {
+        $this->assertCount(22, TestNumbers::pool(Scheme::FiPersonalIdentityCode));
+    }
+
+    /**
+     * DVV states it issues individual numbers between 002 and 899 only, so the
+     * 900-999 block is what makes a Finnish code safe to seed: one outside it
+     * could be a living person's.
+     */
+    #[Test]
+    public function itPoolsFinnishCodesOnlyFromTheUnissuedBlock(): void
+    {
+        $issuable = array_filter(
+            TestNumbers::pool(Scheme::FiPersonalIdentityCode),
+            static fn(string $code): bool => (int) substr($code, 7, 3) < 900,
+        );
+
+        $this->assertSame([], $issuable);
+    }
+
     #[Test]
     public function itDrawsTheSameNumberForTheSameKey(): void
     {
@@ -105,9 +131,10 @@ final class TestNumbersTest extends TestCase
     public static function pooledSchemes(): array
     {
         return [
-            'swedish personal number'     => [Scheme::SePersonalNumber],
-            'swedish coordination number' => [Scheme::SeCoordinationNumber],
-            'danish cpr number'           => [Scheme::DkCprNumber],
+            'swedish personal number'        => [Scheme::SePersonalNumber],
+            'swedish coordination number'    => [Scheme::SeCoordinationNumber],
+            'danish cpr number'              => [Scheme::DkCprNumber],
+            'finnish personal identity code' => [Scheme::FiPersonalIdentityCode],
         ];
     }
 }

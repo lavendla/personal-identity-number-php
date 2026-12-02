@@ -22,6 +22,14 @@ The Danish fixtures use MedCom's published test CPR numbers. MedCom assigns
 these numbers **last** rather than withholding them permanently, so the
 guarantee is deferral rather than impossibility.
 
+## Finnish codes — DVV
+
+The Finnish test-number pool uses the test identities DVV (Digi- ja
+väestötietovirasto) publishes for its e-identification test environment on
+Suomi.fi for Service Developers. Every one has an individual number in the
+900–999 block, which DVV states it does not issue. The source page carries no
+licence or terms statement; none is assumed.
+
 ## Constructed and unissuable fixtures
 
 Some fixtures are constructed rather than sourced. Every one of those is either
